@@ -31,6 +31,22 @@ Stream high-quality audio and video with ease.
 
 ## 🛠️ Deployment
 
+KartikMusic runs as a continuously running Python worker, not a web app. The
+repository skips Git-triggered Netlify builds because there is no site to publish.
+Netlify draft deploys that bypass the skip rule publish only a JSON deployment
+note, not the bot or a website.
+
+### 🐳 Docker Worker
+
+On an always-on Docker host, copy `sample.env` to `.env` and fill in the required
+settings listed below. Keep `.env` out of version control. From the repository root:
+
+```sh
+docker build -t kartikmusic .
+docker run -d --name kartikmusic --restart unless-stopped --env-file .env kartikmusic
+docker logs -f kartikmusic
+```
+
 ### 💜 Deploy on Heroku
 
 Deploying on Heroku is easy! Just click the button below:
